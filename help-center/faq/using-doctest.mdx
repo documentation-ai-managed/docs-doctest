@@ -1,0 +1,27 @@
+---
+title: How do I use doctest in Capillary?
+description: Guide on using doctest for Capillary's loyalty solutions.
+---
+
+## Overview
+
+doctest allows you to embed testable code examples in your documentation.
+
+## Basic Usage
+
+1. Add doctest blocks using Python docstring format.
+2. Run doctest with:
+   ```bash
+   python -m doctest your_script.py
+   ```
+
+## Example
+
+```python
+    def add(a, b):
+        """
+        >>> add(2, 3)
+        5
+        """
+        return a + b
+```

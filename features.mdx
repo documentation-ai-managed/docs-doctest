@@ -1,0 +1,172 @@
+---
+title: Core Features of Doctest
+description: Explore the essential capabilities of Doctest for building, managing, and optimizing loyalty and engagement programs using AI-driven tools.
+---
+
+## Overview
+
+Doctest empowers you to create AI-powered loyalty programs that drive customer engagement. You gain access to tools for personalization, automation, analytics, and multi-channel delivery. These features help you transform customer relationships across 393 brands in 43 countries.
+
+<Callout kind="info">
+  Doctest integrates seamlessly with your existing CRM and e-commerce platforms for rapid deployment.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities through these highlighted features.
+
+<Columns cols={2}>
+  <Card title="AI Personalization" icon="zap" href="#ai-personalization">
+    Segment customers dynamically using AI models.
+  </Card>
+  <Card title="Loyalty Automation" icon="settings" href="#loyalty-automation">
+    Set up end-to-end programs with zero-code workflows.
+  </Card>
+  <Card title="Real-time Analytics" icon="bar-chart-3" href="#analytics">
+    Track performance with live dashboards.
+  </Card>
+  <Card title="Multi-channel Engagement" icon="smartphone" href="#multi-channel">
+    Deliver campaigns via email, SMS, and apps.
+  </Card>
+</Columns>
+
+## AI-based Customer Personalization and Segmentation
+
+Use Doctest's AI to analyze behavior and create precise segments. You define rules or let machine learning handle it automatically.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const doctest = require('doctest-sdk');
+
+  const client = new doctest.Client({ apiKey: 'YOUR_API_KEY' });
+  const segments = await client.segments.create({
+    name: 'High-Value Customers',
+    criteria: {
+      purchases: { gt: 5 },
+      spend: { gte: 1000 }
+    }
+  });
+  console.log(segments);
+  ```
+  ```python
+  import doctest
+
+  client = doctest.Client(api_key='YOUR_API_KEY')
+  segments = client.segments.create(
+    name='High-Value Customers',
+    criteria={
+      'purchases': {'gt': 5},
+      'spend': {'gte': 1000}
+    }
+  )
+  print(segments)
+  ```
+</CodeGroup>
+
+This creates segments in real-time, enabling targeted campaigns.
+
+## End-to-end Loyalty Program Setup and Automation
+
+Build loyalty programs quickly with guided steps.
+
+<Steps>
+  <Step title="Define Tiers" icon="award">
+    Set up bronze, silver, and gold tiers based on points.
+
+    ```
+    curl -X POST https://api.doctest.com/v1/programs \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"name": "VIP Loyalty", "tiers": ["bronze", "silver", "gold"]}'
+    ```
+  </Step>
+  <Step title="Automate Rewards" icon="gift">
+    Configure auto-redemptions for points.
+  </Step>
+  <Step title="Launch Campaign" icon="rocket">
+    Activate across channels.
+  </Step>
+</Steps>
+
+## Real-time Analytics and Performance Tracking
+
+Monitor key metrics like redemption rates and engagement scores instantly.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant D as Doctest API
+    participant A as Analytics DB
+    U->>D: Track Event
+    D->>A: Store Data
+    Note over D,A: Real-time Aggregation
+    A->>D: Live Metrics
+    D->>U: Dashboard Update
+```
+
+Access via dashboard at `https://dashboard.doctest.com/analytics`.
+
+<ParamField path="campaign_id" param-type="string" required="true">
+  Unique campaign identifier for tracking.
+</ParamField>
+
+<ParamField query="metric" param-type="string">
+  Metric name like `redemptions` or `engagement`.
+</ParamField>
+
+## Multi-channel Engagement
+
+Engage customers where they prefer with unified campaigns.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+    Send personalized newsletters.
+
+````jsx
+<Request show-lines="true">
+```javascript
+await fetch('https://api.doctest.com/v1/campaigns/email/send', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({
+    segment_id: 'high-value',
+    template: 'welcome-newsletter'
+  })
+});
+```
+</Request>
+````
+  </Tab>
+  <Tab title="SMS" icon="message-circle">
+    Deliver quick alerts.
+
+````jsx
+<Request>
+```bash
+curl -X POST https://api.doctest.com/v1/campaigns/sms/send \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"segment_id": "high-value", "message": "Points expiring soon!"}'
+```
+</Request>
+````
+  </Tab>
+  <Tab title="App Push" icon="smartphone">
+    In-app notifications.
+
+    <Callout kind="tip">
+      Use deep links for higher conversion.
+    </Callout>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Configuration" default-open="false">
+  Customize channels with webhooks for custom logic.
+
+  ```javascript
+  // Webhook handler example
+  app.post('/webhook', (req, res) => {
+    const { event, customer_id } = req.body;
+    // Custom logic here
+    res.status(200).send('OK');
+  });
+  ```
+</Expandable>

@@ -1,0 +1,108 @@
+---
+title: Introduction to Doctest
+description: Discover Doctest, Capillary Technologies' AI-powered SaaS platform for loyalty and customer engagement, and learn how it transforms customer relationships across global brands.
+---
+
+## Overview
+
+Doctest, from Capillary Technologies, empowers you to build and manage AI-powered loyalty programs at scale. Capillary Technologies leads in customer engagement solutions, serving 393 brands across 43 countries in the United States, India, Middle East, and South East Asia. You gain cloud-native SaaS tools that deliver personalized experiences, boosting retention and revenue through intelligent automation.
+
+Doctest handles end-to-end loyalty management, from campaign orchestration to real-time personalization. Integrate it seamlessly into your customer journey to drive engagement with data-driven insights.
+
+<Callout kind="info">
+  Doctest processes millions of customer interactions daily, ensuring `<99.9%` uptime for mission-critical loyalty programs.
+</Callout>
+
+## Key Features
+
+Explore Doctest's core capabilities designed for modern brands.
+
+<Columns cols={3}>
+  <Card title="AI Personalization" icon="zap" href="#ai-personalization">
+    Deliver tailored rewards and offers using machine learning models that analyze customer behavior in real-time.
+  </Card>
+  <Card title="Cloud-Native Architecture" icon="cloud" href="#cloud-native">
+    Scale effortlessly with serverless deployment, supporting high-volume transactions without infrastructure worries.
+  </Card>
+  <Card title="Omnichannel Engagement" icon="smartphone" href="#omnichannel">
+    Engage customers across email, SMS, app push, and in-store via unified campaigns.
+  </Card>
+</Columns>
+
+### AI Personalization
+
+Leverage predictive analytics to segment customers dynamically. Doctest's AI recommends optimal rewards, increasing redemption rates by up to `30%`.
+
+### Cloud-Native Solutions
+
+Deploy in minutes with zero-downtime updates. Handle peak loads like Black Friday surges with auto-scaling.
+
+### Global Reach and Industries
+
+Doctest supports retail, hospitality, and e-commerce sectors worldwide.
+
+<Tabs>
+  <Tab title="Retail" icon="shopping-bag">
+    Power loyalty for fashion, grocery, and hypermarkets with inventory-linked rewards.
+  </Tab>
+  <Tab title="Hospitality" icon="hotel">
+    Manage hotel stays, dining, and spa redemptions across chains.
+  </Tab>
+  <Tab title="E-commerce" icon="package">
+    Integrate with platforms like Shopify for seamless order-based points.
+  </Tab>
+</Tabs>
+
+## Benefits for Brands
+
+You achieve higher customer lifetime value through targeted loyalty programs. Brands using Doctest report `25%` uplift in repeat purchases and reduced churn. Simplify operations with a single dashboard at `https://dashboard.example.com`.
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Create Loyalty Program" icon="settings">
+    Define points rules and tiers via the intuitive UI.
+  </Step>
+  <Step title="Integrate SDK" icon="code">
+    Add Doctest to your app with this example:
+    
+    <CodeGroup tabs="JavaScript,Python">
+    ````javascript
+    import { Doctest } from '@doctest/sdk';
+    
+    const client = new Doctest({ apiKey: 'YOUR_API_KEY' });
+    
+    await client.loyalty.awardPoints('user123', 100, 'purchase');
+    ````
+    ````python
+    from doctest import Client
+    
+    client = Client(api_key='YOUR_API_KEY')
+    
+    client.loyalty.award_points(user_id='user123', points=100, reason='purchase')
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Launch Campaign" icon="rocket">
+    Deploy your first personalized offer and monitor results.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+  Dive deeper into setup and your first integration.
+</Card>
+
+<Card title="Authentication" icon="lock" href="/authentication">
+  Secure your API calls with tokens and keys.
+</Card>
+
+<Callout kind="tip">
+  Explore the [dashboard](https://dashboard.example.com) to see live demos. Join 393 brands transforming loyalty today.
+</Callout>

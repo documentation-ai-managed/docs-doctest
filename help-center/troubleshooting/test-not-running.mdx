@@ -1,0 +1,34 @@
+---
+title: Doctest is not running
+description: Fix when doctest fails to execute code blocks.
+---
+
+## Symptoms
+
+- No tests detected when running doctest
+- Output: "0 tests in 0 items"
+
+## Causes
+
+- Missing triple quotes
+- Indentation errors
+
+## Solution
+
+<Steps>
+  <Step title="Check docstring format">
+    ````python
+    def foo():
+        """
+        >>> foo()
+        expected
+        """
+        pass
+    ````
+  </Step>
+  <Step title="Run with Python module">
+    ````bash
+    python -m doctest your_script.py
+    ````
+  </Step>
+</Steps>

@@ -1,0 +1,28 @@
+---
+title: Integrating doctest in your workflow
+description: Add doctest checks for Capillary SaaS solutions.
+---
+
+## Overview
+
+Ensure documentation stays up-to-date with doctest.
+
+## Steps
+
+<Steps>
+  <Step title="Write the function and docstring">
+    ````python
+    def multiply(x, y):
+        """
+        >>> multiply(2, 4)
+        8
+        """
+        return x * y
+    ````
+  </Step>
+  <Step title="Run doctest during CI">
+    ````bash
+    python -m doctest your_code.py
+    ````
+  </Step>
+</Steps>

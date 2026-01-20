@@ -1,0 +1,132 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: doctest
+  license:
+    name: MIT
+servers:
+  - url: http://petstore.swagger.io/v1
+paths:
+  /programs:
+    get:
+      summary: List all programs
+      operationId: listPrograms
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paged array of loyalty programs
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programs'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a program
+      operationId: createProgram
+      responses:
+        201:
+          description: Null response
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /programs/{programId}:
+    get:
+      summary: Info for a program
+      operationId: showProgramById
+      parameters:
+        - name: programId
+          in: path
+          required: true
+          description: The id of the program to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programs'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /programs/{programId}/members:
+    get:
+      summary: List program members
+      operationId: listProgramMembers
+      parameters:
+        - name: programId
+          in: path
+          required: true
+          description: The id of the program whose members to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: A paged array of program members
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programs'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Program:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+    Programs:
+      type: array
+      items:
+        $ref: '#/components/schemas/Program'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

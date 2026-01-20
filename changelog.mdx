@@ -1,0 +1,137 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Doctest to stay informed on platform enhancements.
+---
+
+## Stay Updated
+
+<Callout kind="info">
+  Follow the Doctest changelog to discover new AI-powered loyalty features, performance improvements, and critical fixes. Check compatibility before upgrading your loyalty programs.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Quick Upgrade Guide" icon="rocket" href="#upgrade">
+    Follow simple steps to update your Doctest integration.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Review authentication and endpoint changes.
+  </Card>
+  <Card title="Report Issues" icon="bug" href="https://github.com/capillarytech/doctest/issues" target="_blank">
+    Found a bug? Open an issue on GitHub.
+  </Card>
+</Columns>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered customer segmentation using loyalty data to personalize rewards.
+- Introduced real-time loyalty point calculations with predictive analytics.
+- New dashboard widget for tracking engagement metrics across 43 countries.
+
+## Improvements
+
+- Enhanced API response times by `>30%` for high-volume loyalty programs.
+- Optimized cloud-native SaaS scalability for 393+ brands.
+
+## Bug Fixes
+
+- Fixed intermittent failures in webhook deliveries for reward redemptions.
+- Resolved UI glitches in the customer engagement dashboard.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Middle East and South East Asia region-specific loyalty templates.
+- Added multi-language support for customer notifications in 10+ languages.
+
+## Bug Fixes
+
+- Patched security vulnerability in token refresh endpoints (CVE-2024-5678).
+- Corrected data export errors for large loyalty datasets.
+
+<Expandable title="Migration Notes" default-open="false">
+
+If you use legacy token endpoints, update to the new `{`/v2/auth/refresh`}` path:
+
+````javascript
+// Old (deprecated)
+const token = await fetch('https://api.example.com/v1/auth/refresh', {
+  headers: { Authorization: `Bearer ${oldToken}` }
+});
+
+// New
+const token = await fetch('https://api.example.com/v2/auth/refresh', {
+  headers: { Authorization: `Bearer ${oldToken}` }
+});
+````
+
+</Expandable>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Launched core AI loyalty engine with end-to-end program management.
+- Built-in support for US, India, Middle East, and SEA deployments.
+- Initial dashboard for visualizing customer relationships.
+
+## Breaking Changes
+
+- Removed deprecated v0 endpoints; migrate to v1 API at `https://api.example.com/v1`.
+
+## Initial Setup
+
+Review the [quickstart](/quickstart) for first-time configurations.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Doctest safely.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+  Export your loyalty data:
+
+  ````bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+    https://api.example.com/v1/loyalty/export > backup.json
+  ````
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+
+  <Tabs>
+    <Tab title="npm" icon="package">
+    ````bash
+    npm update doctest-sdk@latest
+    ````
+    </Tab>
+    <Tab title="Python" icon="python">
+    ````bash
+    pip install --upgrade doctest-sdk
+    ````
+    </Tab>
+  </Tabs>
+
+  </Step>
+  <Step title="Test Integration" icon="zap">
+    Run your loyalty tests and verify AI recommendations.
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Push to production and monitor `https://dashboard.example.com`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, check the [authentication guide](/authentication) for any token changes.
+</Callout>
